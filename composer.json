@@ -1,0 +1,19 @@
+{
+    "name": "mageos/module-menu",
+    "description": "Menu builder functionality",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "minimum-stability": "dev",
+    "require": {
+        "magento/framework": "*"
+    },
+    "suggest": {
+        "mageos/module-menu-hyva": "Provides Hyvä compatibility for MageOS_Menu."
+    },
+    "autoload": {
+        "files": [ "registration.php" ],
+        "psr-4": {
+            "MageOS\\Menu\\": ""
+        }
+    }
+}

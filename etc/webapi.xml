@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+	<route url="/V1/mageos-menu/menu" method="POST">
+		<service class="MageOS\Menu\Api\MenuRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="MageOS_Menu::menu_save"/>
+		</resources>
+	</route>
+	<route url="/V1/mageos-menu/menu/search" method="GET">
+		<service class="MageOS\Menu\Api\MenuRepositoryInterface" method="getList"/>
+		<resources>
+			<resource ref="MageOS_Menu::menu_view"/>
+		</resources>
+	</route>
+	<route url="/V1/mageos-menu/menu/:menuId" method="GET">
+		<service class="MageOS\Menu\Api\MenuRepositoryInterface" method="get"/>
+		<resources>
+			<resource ref="MageOS_Menu::menu_view"/>
+		</resources>
+	</route>
+	<route url="/V1/mageos-menu/menu/:menuId" method="PUT">
+		<service class="MageOS\Menu\Api\MenuRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="MageOS_Menu::menu_update"/>
+		</resources>
+	</route>
+	<route url="/V1/mageos-menu/menu/:menuId" method="DELETE">
+		<service class="MageOS\Menu\Api\MenuRepositoryInterface" method="deleteById"/>
+		<resources>
+			<resource ref="MageOS_Menu::menu_delete"/>
+		</resources>
+	</route>
+</routes>

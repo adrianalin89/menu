@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!--Main Menu Entity Table-->
+	<table name="menu_entity" resource="default" engine="innodb" comment="Menu Table">
+		<column name="menu_id"    nullable="false" xsi:type="int"     comment="Menu Id" padding="10" unsigned="true"  identity="true"/>
+		<column name="title"      nullable="false" xsi:type="varchar" comment="Menu Title" length="255"/>
+		<column name="identifier" nullable="false" xsi:type="varchar" comment="Menu Identifier" length="255"/>
+		<column name="is_active"  nullable="true"  xsi:type="smallint" comment="Active" default="1" identity="false"/>
+		<column name="created_at" nullable="true"  xsi:type="timestamp" comment="Created At" default="CURRENT_TIMESTAMP"/>
+		<column name="updated_at" nullable="true"  xsi:type="timestamp" comment="Updated At" default="CURRENT_TIMESTAMP" on_update="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="menu_id"/>
+        </constraint>
+	</table>
+
+    <!--Pivot Table for Menu-Store-->
+	<table name="menu_store" resource="default" engine="innodb" comment="Menu Store Pivot Table">
+        <column name="menu_id"  nullable="false"    xsi:type="int"       padding="10" unsigned="true"  identity="false" comment="Menu ID"/>
+        <column name="store_id" nullable="false"    xsi:type="smallint"  padding="4"  unsigned="true"  identity="false" comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="menu_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MENU_STORE_MANUE_ID_MENU_ENTITY_MANU_ID"
+                    table="menu_store" column="menu_id"
+                    referenceTable="menu_entity" referenceColumn="menu_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MENU_STORE_STORE_ID_STORE_STORE_ID"
+                    table="menu_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id"
+                    onDelete="CASCADE"/>
+    </table>
+
+    <!--Menu Node Storage Table-->
+	<table name="menu_node_entity" resource="default" engine="innodb" comment="Menu Node Table">
+		<column name="node_id"        nullable="false" xsi:type="int"      comment="Entity Id" padding="10" unsigned="true" identity="true"/>
+		<column name="menu_id"        nullable="false" xsi:type="int"      comment="menu_id" identity="false"/>
+		<column name="is_active"      nullable="false" xsi:type="smallint" comment="is_active" default="1" identity="false"/>
+        <column name="parent_id"      nullable="true"  xsi:type="int"      comment="Parent Node ID" padding="10" unsigned="true" identity="false"/>
+        <column name="position"       nullable="false" xsi:type="int"      comment="Node position" padding="10" unsigned="true" identity="false"/>
+        <column name="level"          nullable="false" xsi:type="int"      comment="Node level" padding="10" unsigned="true" identity="false"/>
+		<column name="type"           nullable="false" xsi:type="varchar"  comment="type" length="255"/>
+		<column name="entity_type_id" nullable="true"  xsi:type="int"      comment="entity_type_id" identity="false"/>
+		<column name="title"          nullable="false" xsi:type="text"     comment="title"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="node_id"/>
+        </constraint>
+	</table>
+
+</schema>
